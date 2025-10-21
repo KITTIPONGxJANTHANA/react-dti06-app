@@ -1,55 +1,64 @@
-import hello from "../assets/imgA/img1.png";
-import profiler from "../assets/imgA/img2.png";
-import { FaGithub, FaInstagram, FaTwitter, FaLinkedinIn } from "react-icons/fa";
+import React from "react";
+import { Link } from "react-router-dom";
+import logo from "../assets/imgA/logo.png";
+import profile from "../assets/imgA/profile.png";
+import { FaGithub } from "react-icons/fa";
+import { FaInstagram } from "react-icons/fa6";
+import { AiFillTwitterCircle } from "react-icons/ai";
+import { FaLinkedin } from "react-icons/fa";
+import { RiFacebookBoxFill } from "react-icons/ri";
 
 const MyPageA = () => {
   return (
     <div
-      className="w-full h-lvh bg-black text-white flex flex-col items-center justify-between py-10"
       style={{ fontFamily: "Monomaniac One" }}
+      className="w-full min-h-screen flex flex-col items-center bg-black"
     >
-      {/* เมนู */}
-      <div className="w-10/12 flex items-center justify-between">
-        <div className="flex gap-10 text-sm ">
-          <a href="#">
+      {/* Navbar */}
+      <div className="w-10/12 mx-auto flex mt-15 items-center">
+        <div className="flex-1 flex gap-10 text-2xl">
+          <button className="text-white hover:text-[#01D5A2] transition duration-400">
             Portfolio
-          </a>
-          <a href="#" >
+          </button>
+          <button className="text-white hover:text-[#01D5A2] transition duration-400">
             About Me
-          </a>
-          <a href="#" >
+          </button>
+          <button className="text-white hover:text-[#01D5A2] transition duration-400">
             Get In Touch
-          </a>
+          </button>
         </div>
 
-        {/* Hello */}
-        <div className="flex justify-center">
-          <img src={hello} alt="hello" className="w-20" />
+        <div className="ml-50 flex-1 flex gap-10 text-2xl justify-center">
+          <Link to="/">
+            <img src={logo} alt="logo" />
+          </Link>
         </div>
 
-        {/* icon */}
-        <div className="flex gap-5 text-lg">
-          <FaGithub />
-          <FaInstagram />
-          <FaTwitter />
-          <FaLinkedinIn />
+        <div className="text-white flex gap-10 text-4xl justify-end">
+          <FaGithub className="hover:text-[#01D5A2] transition duration-400" />
+          <FaInstagram className="hover:text-[#01D5A2] transition duration-400" />
+          <AiFillTwitterCircle className="hover:text-[#01D5A2] transition duration-400" />
+          <FaLinkedin className="hover:text-[#01D5A2] transition duration-400" />
+          <RiFacebookBoxFill className="hover:text-[#01D5A2] transition duration-400" />
         </div>
       </div>
 
-      {}
-      <div className="flex flex-col items-center mb-10 ml-15">
-        <h1 className="text-4xl flex">Somrak Sudyodjing</h1>
-        <h2 className="text-3xl text-[#00ffcc] mb-1">Freelance Web Developer</h2>
-        <h3 className="text-2xl mb-6">Based In THAILAND</h3>
+      {/* Main Content */}
+      <div className="text-center mt-40">
+        <h1 className="text-white text-4xl">KITTIPONG JANTHANA</h1>
+        <h1 className="text-[#01D5A2] text-4xl mt-5">
+          Freelance Web Developer
+        </h1>
+        <h1 className="text-white text-4xl mt-5">Based In THAILAND</h1>
+      </div>
 
-        {/* รูป */}
-        <div className="relative w-65 h-65 rounded-full border-4 border-[#01D5A2] flex items-center justify-center">
-          <img
-            src={profiler}
-            alt="profile"
-            className="w-60 h-60 object-cover rounded-full"
-          />
-        </div>
+      {/* Profile Image */}
+      <div className="mt-10 flex justify-center">
+        <img
+          src={profile}
+          alt="profile"
+          className="border-2 border-[#01D5A2] rounded-full p-3"
+        />
       </div>
     </div>
   );

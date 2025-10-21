@@ -1,25 +1,25 @@
-import React from 'react'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import Home from './views/Home'
-import MyPageA from './views/MyPageA'
-import MyPageB from './views/MyPageB'
-import MyPageC from './views/MyPageC'
-import MyPageD from './views/MyPageD'
-import NoFound from './views/NoFound'
+import React from "react";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import NotFound from "./views/NotFound";
+import Home from "./views/Home";
+import MyPageA from "./views/MyPageA";
+import MyPageB from "./views/MyPageB";
+import MyPageC from "./views/MyPageC";
+import MyPageD from "./views/MyPageD";
 
-const App = () => {
+export default function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path='/' element={<Home />} />
-        <Route path='/MyPageA' element={<MyPageA />} />
-        <Route path='/MyPageB' element={<MyPageB />} />
-        <Route path='/MyPageC' element={<MyPageC />} />
-        <Route path='/MyPageD' element={<MyPageD />} />
-        <Route path='*' element={<NoFound />} />
-      </Routes>
-    </BrowserRouter>
-  )
+    <>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/mypagea" element={<MyPageA />} />
+          <Route path="/mypageb" element={<MyPageB />} />
+          <Route path="/mypagec" element={<MyPageC />} />
+          <Route path="/mypaged" element={<MyPageD />} />
+          <Route path="*" element={<NotFound />} key='notfound'/>
+        </Routes>
+      </BrowserRouter>
+    </>
+  );
 }
-
-export default App
